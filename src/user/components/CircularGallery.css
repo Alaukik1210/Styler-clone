@@ -1,0 +1,127 @@
+/* Container positioned at the bottom - acts as a "window" */
+.circular-container {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1400px;
+  height: clamp(60px, 8vh, 120px);
+  pointer-events: none;
+  z-index: 1001;
+  /* Ensure it doesn't create extra space */
+  margin: 0;
+  padding: 0;
+}
+
+/* The slider is a giant, invisible circle that we rotate */
+.slider {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) translateY(-90px);
+  /* Size set dynamically via GSAP - these are fallbacks */
+  width: 60vw;      /* decreased from 70vw to reduce gap on desktop */
+  height: 60vw;     /* decreased from 70vw to reduce gap on desktop */
+  max-width: 2000px;
+  max-height: 2000px;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Styling for the individual image cards - RESPONSIVE */
+.img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(80px, 12vw, 130px);
+  height: clamp(80px, 12vw, 130px);
+  border-radius: clamp(8px, 1.5vw, 12px);
+  overflow: hidden;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+.img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Hover background viewer - behind everything */
+.hover-background-viewer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 999; /* Below the circular container */
+  pointer-events: none;
+  transition: opacity 1s ease-in-out;
+}
+
+.hover-background-viewer img {
+  width: clamp(85%, 93%, 93%);
+  height: clamp(80%, 90%, 90%);
+  margin-left: clamp(2%, 4%, 4%);
+  margin-top: clamp(3%, 5%, 5%);
+  margin-right: clamp(2%, 5%, 5%);
+  border-radius: clamp(15px, 3vw, 30px);
+  transition: opacity 1s ease-in-out;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Mobile-specific adjustments */
+@media (max-width: 640px) {
+  .circular-container {
+    width: 95%;
+    height: clamp(50px, 6vh, 80px);
+  }
+
+  .img {
+    width: clamp(85px, 28vw, 160px);
+    height: clamp(85px, 28vw, 160px);
+  }
+  .slider {
+    width: 120vw;   /* increased to make gap larger on mobile */
+    height: 120vw;
+  }
+
+  .hover-background-viewer img {
+    width: 90%;
+    height: 85%;
+    margin-left: 5%;
+    margin-top: 7.5%;
+    border-radius: 20px;
+  }
+}
+/* Tablet-specific adjustments */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .circular-container {
+    width: 85%;
+    height: clamp(70px, 7vh, 100px);
+  }
+
+  .img {
+    width: clamp(90px, 14vw, 120px);
+    height: clamp(90px, 14vw, 120px);
+  }
+}
+
+/* Large desktop adjustments */
+@media (min-width: 1440px) {
+  .circular-container {
+    width: 70%;
+    max-width: 1600px;
+  }
+}

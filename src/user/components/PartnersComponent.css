@@ -1,0 +1,337 @@
+/* PartnersComponent.css */
+
+.partners-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #121212;
+  border-radius: 15px;
+  padding: 40px 20px;
+  width: 100%;
+  max-width: 95%;
+  min-height: 520px;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+}
+
+.partners-content {
+  width: 100%;
+}
+
+.partners-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.partners-text {
+  color: #ffffff;
+  font-size: clamp(16px, 4vw, 22px);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.partners-wrapper {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.partners-track {
+  display: flex;
+  gap: 10px;
+  width: max-content;
+}
+
+.partners-track-static {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.partners-row {
+  display: flex;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.partner-card {
+  width: clamp(130px, 15vw, 190px);
+  height: clamp(130px, 15vw, 190px);
+  background-color: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  padding: 15px;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.partner-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.partner-logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+}
+
+.partner-logo-image {
+  max-width: 80%;
+  max-height: 60%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.partner-card:hover .partner-logo-image {
+  transform: scale(1.05);
+}
+
+.partner-logo-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background-color: #e0e0e0;
+  border-radius: 8px;
+}
+
+.partner-name {
+  font-size: clamp(12px, 1.5vw, 16px);
+  font-weight: 600;
+  color: #000;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 5px;
+}
+
+.partner-text {
+  font-size: clamp(32px, 6vw, 54px);
+  font-weight: bold;
+  color: #000;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Error State */
+.partners-error {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.error-text {
+  color: #ff6b6b;
+  font-size: 14px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Loading Skeleton */
+.partner-card.skeleton {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.skeleton-logo {
+  width: 60px;
+  height: 60px;
+  background-color: #e0e0e0;
+  border-radius: 8px;
+}
+
+.skeleton-text {
+  width: 80px;
+  height: 14px;
+  background-color: #e0e0e0;
+  border-radius: 4px;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Tablet Responsiveness */
+@media (max-width: 1024px) {
+  .partners-container {
+    min-height: 450px;
+    padding: 35px 18px;
+  }
+
+  .partner-card {
+    width: clamp(120px, 18vw, 170px);
+    height: clamp(120px, 18vw, 170px);
+  }
+
+  .partners-track {
+    gap: 8px;
+  }
+
+  .partners-row {
+    gap: 8px;
+  }
+
+  .partner-logo-fallback {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .partners-container {
+    min-height: 400px;
+    padding: 30px 15px;
+    max-width: 100%;
+    border-radius: 10px;
+  }
+
+  .partners-header {
+    margin-bottom: 20px;
+  }
+
+  .partner-card {
+    width: clamp(110px, 25vw, 150px);
+    height: clamp(110px, 25vw, 150px);
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  .partners-track {
+    gap: 6px;
+  }
+
+  .partners-row {
+    gap: 6px;
+  }
+
+  .partner-logo-image {
+    max-height: 50%;
+  }
+
+  .partner-logo-fallback {
+    width: 45px;
+    height: 45px;
+  }
+
+  .partner-logo-fallback svg {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .partners-container {
+    min-height: 350px;
+    padding: 25px 10px;
+    border-radius: 8px;
+  }
+
+  .partner-card {
+    width: clamp(100px, 30vw, 130px);
+    height: clamp(100px, 30vw, 130px);
+    padding: 8px;
+    border-radius: 8px;
+  }
+
+  .partner-logo-fallback {
+    width: 40px;
+    height: 40px;
+  }
+
+  .partner-logo-fallback svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .partners-track {
+    gap: 5px;
+  }
+
+  .partners-row {
+    gap: 5px;
+  }
+
+  .partner-name {
+    font-size: 11px;
+  }
+}
+
+/* Extra Small Devices */
+@media (max-width: 360px) {
+  .partners-container {
+    min-height: 300px;
+    padding: 20px 8px;
+  }
+
+  .partner-card {
+    width: 90px;
+    height: 90px;
+    padding: 6px;
+  }
+
+  .partner-name {
+    font-size: 10px;
+  }
+
+  .partner-logo-fallback {
+    width: 35px;
+    height: 35px;
+  }
+
+  .partner-logo-fallback svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* High Resolution Displays */
+@media (min-width: 1920px) {
+  .partners-container {
+    max-width: 1800px;
+  }
+
+  .partner-card {
+    width: 190px;
+    height: 190px;
+  }
+}
+
+/* Reduced Motion for Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .partner-card {
+    transition: none;
+  }
+
+  .partner-logo-image {
+    transition: none;
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+  }
+}
